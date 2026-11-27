@@ -37,34 +37,42 @@ Create a destination rule :
 apiVersion: networking.istio.io/v1beta1
 kind: DestinationRule
 metadata:
-name: reviews
+  name: reviews
 spec:
-host: reviews
-subsets:- name: v1
-labels:
-version: v1- name: v2
-labels:
-version: v2- name: v3
-labels:
-version: v3
+  host: reviews
+  subsets:
+  - name: v1
+    labels:
+      version: v1
+  - name: v2
+    labels:
+      version: v2
+  - name: v3
+    labels:
+      version: v3
+
 Create a virtual Service :--
 apiVersion: networking.istio.io/v1beta1
 kind: VirtualService
 metadata:
-name: reviews
+  name: reviews
 spec:
-hosts:- reviews
-http:
-- route:- destination:
-host: reviews
-subset: v1
-weight: 100- destination:
-host: reviews
-subset: v3
-weight: 0- destination:
-host: reviews
-subset: v2
-weight: 0
+  hosts:
+  - reviews
+  http:
+  - route:
+    - destination:
+        host: reviews
+        subset: v1
+      weight: 100
+    - destination:
+        host: reviews
+        subset: v3
+      weight: 0
+    - destination:
+        host: reviews
+        subset: v2
+      weight: 0
 Kubectl apply
 Now you can see the reviews are in red colour
 Next change the subset to v1 to 100% then you will get reviews 
